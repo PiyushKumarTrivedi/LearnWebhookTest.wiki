@@ -11,7 +11,7 @@ module.exports = async function (context, req) {
     var signature = hmac.update(JSON.stringify(req.body)).digest('hex');
     var shaSignature = `sha1=${signature}`;
     var gitHubSignature = req.headers['x-hub-signature'];
-if (shaSignature.localeCompare(gitHubSignature)) {
+if (!shaSignature.localeCompare(gitHubSignature)) {
   if (req.body.repository.name){
     context.res = {
         body: "Repository is: " + req.body.repository.name + ", Event Type is: " + req.headers['x-github-event']
